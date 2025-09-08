@@ -1,0 +1,35 @@
+---
+  title: "MPI with Python"
+author: "Rohit Duggal <br> rohit.duggal@vuw.ac.nz <br> Research Computing Specialist <br> Rāpoi at VUW"
+date: "2025-09-08"
+output:
+  ioslides_presentation:
+  widescreen: true
+smaller: true
+highlight: pygments
+---
+  
+  ```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+knitr::knit_engines$set(python=reticulate::eng_python)
+```
+
+## Parallel programming
+
+- Generally parallel means concurrent execution of tasks
+- Depends on the needs of your program
+- Doing other tasks while waiting for IO to finish
+- Splitting up workload across "workers" (cpus/compute nodes)
+
+## Parallelization drawback
+
+- Some computations are not worth parallelising
+- Some costs to parallelising (overhead):
+  - changing code
+- spawning child processes
+- communications
+- Speedup not proportional to number of cores (Amdahl's law)
+- Optimal number of cores
+  - depends on specific computations
+  - experiment to find
+- Different issues pop up as you scale
